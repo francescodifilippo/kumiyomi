@@ -1,31 +1,27 @@
 <div align="center">
 
-<a href="https://mihon.app">
-    <img src="./.github/assets/logo.png" alt="Mihon logo" title="Mihon logo" width="80"/>
-</a>
+# Kumiyomi
 
-# Mihon [App](#)
+### A modular, accessible manga reader
+Kumiyomi (組み読み, "modular reading") is a fork of [Mihon](https://github.com/mihonapp/mihon) built around a reader plugin API.
 
-### Full-featured reader
-Discover and read manga, webtoons, comics, and more – easier than ever on your Android device.
-
-[![Discord server](https://img.shields.io/discord/1195734228319617024.svg?label=&labelColor=6A7EC2&color=7389D8&logo=discord&logoColor=FFFFFF)](https://discord.gg/mihon)
-[![GitHub downloads](https://img.shields.io/github/downloads/mihonapp/mihon/total?label=downloads&labelColor=27303D&color=0D1117&logo=github&logoColor=FFFFFF&style=flat)](https://mihon.app/download)
-
-[![CI](https://img.shields.io/github/actions/workflow/status/mihonapp/mihon/build.yml?labelColor=27303D)](https://github.com/mihonapp/mihon/actions/workflows/build_push.yml)
-[![License: Apache-2.0](https://img.shields.io/github/license/mihonapp/mihon?labelColor=27303D&color=0877d2)](/LICENSE)
-[![Translation status](https://img.shields.io/weblate/progress/mihon?labelColor=27303D&color=946300)](https://hosted.weblate.org/engage/mihon/)
-
-## Download
-
-[![Mihon Stable](https://img.shields.io/github/release/mihonapp/mihon.svg?maxAge=3600&label=Stable&labelColor=06599d&color=043b69)](https://mihon.app/download)
-[![Mihon Beta](https://img.shields.io/github/v/release/mihonapp/mihon-preview.svg?maxAge=3600&label=Beta&labelColor=2c2c47&color=1c1c39)](https://mihon.app/download)
+[![License: Apache-2.0](https://img.shields.io/github/license/francescodifilippo/kumiyomi?labelColor=27303D&color=0877d2)](/LICENSE)
 
 *Requires Android 8.0 or higher.*
+
+## Why a fork
+
+Kumiyomi adds extension points to the reader so that independently developed plugins can provide reading features: structured text layers, text-to-speech, accessible dialogue navigation, translation. The proposal was first made upstream in [mihonapp/mihon#4295](https://github.com/mihonapp/mihon/issues/4295), which is out of scope for Mihon.
+
+The first planned plugin is ACBF-izer, which reads [ACBF](https://github.com/ACBF-Advanced-Comic-Book-Format/ACBF) text layers and shows them as overlays anchored to the page, without modifying the artwork.
+
+Kumiyomi installs alongside Mihon under its own package name (`app.kumiyomi`). Please report Kumiyomi issues [here](https://github.com/francescodifilippo/kumiyomi/issues), not to Mihon.
 
 ## Features
 
 <div align="left">
+
+Everything Mihon offers, including:
 
 * Local reading of content.
 * A configurable reader with multiple viewers, reading directions and other settings.
@@ -34,7 +30,6 @@ Discover and read manga, webtoons, comics, and more – easier than ever on your
 * Light and dark themes.
 * Schedule updating your library for new chapters.
 * Create backups locally to read offline or to your desired cloud service.
-* Plus much more...
 
 </div>
 
@@ -44,17 +39,9 @@ Discover and read manga, webtoons, comics, and more – easier than ever on your
 
 Pull requests are welcome. For major changes, please open an issue first to discuss what you would like to change.
 
-Before reporting a new issue, take a look at the [FAQ](https://mihon.app/docs/faq/general), the [changelog](https://mihon.app/changelogs/) and the already opened [issues](https://github.com/mihonapp/mihon/issues); if you got any questions, join our [Discord server](https://discord.gg/mihon).
-
-
-### Repositories
-
-[![mihonapp/website - GitHub](https://github-stats-extended.vercel.app/api/pin/?username=mihonapp&repo=website&bg_color=161B22&text_color=c9d1d9&title_color=0877d2&icon_color=0877d2&border_radius=8&hide_border=true&description_lines_count=2)](https://github.com/mihonapp/website/)
-[![mihonapp/bitmap.kt - GitHub](https://github-stats-extended.vercel.app/api/pin/?username=mihonapp&repo=bitmap.kt&bg_color=161B22&text_color=c9d1d9&title_color=0877d2&icon_color=0877d2&border_radius=8&hide_border=true&description_lines_count=2)](https://github.com/mihonapp/bitmap.kt/)
-
 ### Credits
 
-Thank you to all the people who have contributed!
+Kumiyomi is built on the work of the Mihon contributors. Thank you to all of them!
 
 <a href="https://github.com/mihonapp/mihon/graphs/contributors">
     <img src="https://contrib.rocks/image?repo=mihonapp/mihon" alt="Mihon app contributors" title="Mihon app contributors" width="800"/>
