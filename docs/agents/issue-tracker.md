@@ -12,7 +12,7 @@ Issues and specs for this repo live as GitHub issues. Use the `gh` CLI for all o
 - **Apply / remove labels**: `gh issue edit <number> --add-label "..."` / `--remove-label "..."`
 - **Close**: `gh issue close <number> --comment "..."`
 
-Infer the repo from `git remote -v`; `gh` does this automatically when run inside a clone.
+Always target `francescodifilippo/kumiyomi`. The clone also has an `upstream` remote pointing at `mihonapp/mihon`, and `gh` may resolve to it. Run `gh repo set-default francescodifilippo/kumiyomi` once per clone, or pass `-R francescodifilippo/kumiyomi`. Never create issues, comments or labels on `mihonapp/mihon`.
 
 ## Pull requests as a triage surface
 
