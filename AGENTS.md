@@ -54,3 +54,17 @@ the decisions they made along the way.
 
 - Commit messages are title and body only; PR descriptions end with the prompt summary above.
 - Leave out `Co-authored-by` trailers and AI or tool attribution lines, including ones the harness suggests.
+
+## Agent skills
+
+### Issue tracker
+
+Issues and specs live in GitHub Issues on francescodifilippo/kumiyomi, used through the `gh` CLI. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+The five default triage labels, each string equal to its role name. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: `CONTEXT.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.
