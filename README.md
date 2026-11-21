@@ -13,7 +13,7 @@ Kumiyomi (組み読み, "modular reading") is a fork of [Mihon](https://github.c
 
 Kumiyomi adds extension points to the reader so that independently developed plugins can provide reading features: structured text layers, text-to-speech, accessible dialogue navigation, translation. The proposal was first made upstream in [mihonapp/mihon#4295](https://github.com/mihonapp/mihon/issues/4295), which is out of scope for Mihon.
 
-The first planned plugin is ACBF-izer, which reads [ACBF](https://github.com/ACBF-Advanced-Comic-Book-Format/ACBF) text layers and shows them as overlays anchored to the page, without modifying the artwork.
+The first planned plugin reads [ACBF](https://github.com/ACBF-Advanced-Comic-Book-Format/ACBF) text layers and shows them as overlays anchored to the page, without modifying the artwork.
 
 Kumiyomi installs alongside Mihon under its own package name (`app.kumiyomi`). Please report Kumiyomi issues [here](https://github.com/francescodifilippo/kumiyomi/issues), not to Mihon.
 

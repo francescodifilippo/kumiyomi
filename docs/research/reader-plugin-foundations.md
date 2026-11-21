@@ -1,6 +1,6 @@
 # Reader plugin foundations: research notes
 
-Input for the reader plugin API design interview. The first plugin is ACBF-izer: ACBF text layers drawn as
+Input for the reader plugin API design interview. The first plugin is an ACBF reader plugin: ACBF text layers drawn as
 translucent indicators anchored to the page image, a text panel on tap, TTS and TalkBack. These notes report facts
 and trade-offs. They make no design decisions.
 
@@ -30,7 +30,7 @@ and trade-offs. They make no design decisions.
 3. **Languages are keyed by ISO 639-1 `lang`, but in practice `lang` is not unique.** The official sample declares
    `en`/`show=False`, `en`/`show=True` and `sk`/`show=True` in `<languages>`. Its body has one `en` and one `sk`
    layer per page. `show=False` means "the art already carries the lettering; reveal on demand". That is the
-   behaviour ACBF-izer wants.
+   behaviour the ACBF reader plugin wants.
 4. **Pages map to images by `href`, not by archive order.** The cover lives in `book-info/coverpage`, outside
    `body`. Mihon's archive loader drops entry names. It keeps only the images, sorts them by natural name order and
    numbers them from 0. Any ACBF-to-page mapping needs the entry names, and the current `ReaderPage` does not
@@ -135,7 +135,7 @@ The ODT files have no line anchors. Spec citations name the section, and the doc
   ([textLayerType #L449-L458](https://github.com/ACBF-Advanced-Comic-Book-Format/ACBF/blob/e033e004e2897fe20ad09cbd649a8ba1d6b38d09/XML%20Schema/acbf-1.1.xsd#L449-L458)).
 - Meaning of `show="False"`: "text-layer is not drawn over the background image but particular `<text-area>` may be
   shown to the user when requested ... clicking on particular text-area pop ups the dialog window with the text
-  message" (spec, "Text-layer"). That is the ACBF-izer interaction.
+  message" (spec, "Text-layer"). That is the ACBF reader plugin interaction.
 - **The uniqueness claim does not hold in practice:**
   - The sample `<languages>` has `en/False`, `en/True` and `sk/True`. The How-To explains the pattern: the first
     `en` is "background layer only" because the art already contains the English lettering.
@@ -383,7 +383,7 @@ These follow from the code above:
 - **Stability:** an uncaught exception or ANR in plugin code on the UI thread (overlay drawing, gesture handlers)
   takes down the reader. Today only *loading* is wrapped (`loadExtensionCatching`); runtime calls into `Source` are
   not isolated.
-- **Reader content exposure:** the plugin sees page bytes and chapter metadata. For ACBF-izer that is the intended
+- **Reader content exposure:** the plugin sees page bytes and chapter metadata. For the ACBF reader plugin that is the intended
   use, but trust is granted per APK, not per capability.
 - Android's own guidance: "avoid dynamically loading code whenever possible, as doing so greatly increases the risk
   that an app can be compromised by code injection or code tampering"
@@ -644,5 +644,5 @@ These follow from the code above:
 12. Parser: write one from the XSD with xmlutil (already a dependency), or adapt an existing implementation? The
     licences in §1.9 are GPL-3.0 (viewers), none (prism-panels) or Python (libacbf, BSD-3). Mihon's own licence
     terms for adapted code were not checked here.
-13. Online sources: ACBF-izer as described is local-only. Should the API also cover overlays produced by
+13. Online sources: The ACBF reader plugin as described is local-only. Should the API also cover overlays produced by
     plugins (for example translation from OCR), where no sidecar exists?
