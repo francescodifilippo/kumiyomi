@@ -219,6 +219,7 @@ dependencies {
     implementation(projects.domain)
     implementation(projects.presentationCore)
     implementation(projects.presentationWidget)
+    implementation(projects.readerPluginApi)
     implementation(projects.telemetry)
 
     // Compose

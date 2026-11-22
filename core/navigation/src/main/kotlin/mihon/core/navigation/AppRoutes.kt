@@ -133,6 +133,9 @@ data object ExtensionStoresRoute : NavKey
 data object OpenSourceLicensesRoute : NavKey
 
 @Serializable
+data object ReaderPluginsRoute : NavKey
+
+@Serializable
 data class RestoreBackupRoute(val uri: String) : NavKey
 
 @Serializable

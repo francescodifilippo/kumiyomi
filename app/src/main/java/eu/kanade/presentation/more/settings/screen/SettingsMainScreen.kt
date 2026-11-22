@@ -32,6 +32,7 @@ import kotlinx.serialization.Serializable
 import mihon.core.navigation.AboutRoute
 import mihon.core.navigation.LocalNavigator
 import mihon.core.navigation.Navigator
+import mihon.core.navigation.ReaderPluginsRoute
 import mihon.core.navigation.SettingsSearchRoute
 import mihon.icons.materialsymbols.MaterialSymbols
 import mihon.icons.materialsymbols.automirroredrounded.ChromeReaderMode
@@ -39,6 +40,7 @@ import mihon.icons.materialsymbols.rounded.Code
 import mihon.icons.materialsymbols.rounded.CollectionsBookmark
 import mihon.icons.materialsymbols.rounded.Download
 import mihon.icons.materialsymbols.rounded.Explore
+import mihon.icons.materialsymbols.rounded.Eyeglasses2
 import mihon.icons.materialsymbols.rounded.Info
 import mihon.icons.materialsymbols.rounded.Palette
 import mihon.icons.materialsymbols.rounded.Search
@@ -191,6 +193,12 @@ data object SettingsMainScreen : NavKey {
             subtitleRes = MR.strings.pref_reader_summary,
             icon = MaterialSymbols.AutoMirroredRounded.ChromeReaderMode,
             screen = SettingsReaderScreen,
+        ),
+        Item(
+            titleRes = MR.strings.readerPlugins_title,
+            subtitleRes = MR.strings.readerPlugins_summary,
+            icon = MaterialSymbols.Rounded.Eyeglasses2,
+            screen = ReaderPluginsRoute,
         ),
         Item(
             titleRes = MR.strings.pref_category_downloads,

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-feature
+        android:name="kumiyomi.reader.plugin"
+        android:required="true" />
+
+    <application
+        android:allowBackup="false"
+        android:label="Kumiyomi sample reader plugin">
+
+        <meta-data
+            android:name="kumiyomi.reader.plugin.id"
+            android:value="app.kumiyomi.readerplugin.sample" />
+        <meta-data
+            android:name="kumiyomi.reader.plugin.name"
+            android:value="Sample reader plugin" />
+        <meta-data
+            android:name="kumiyomi.reader.plugin.class"
+            android:value=".SampleReaderPlugin" />
+        <meta-data
+            android:name="kumiyomi.reader.plugin.apiRange"
+            android:value="1.0-1.0" />
+    </application>
+</manifest>

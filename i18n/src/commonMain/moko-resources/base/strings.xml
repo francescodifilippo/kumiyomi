@@ -1093,4 +1093,16 @@
     <string name="donationCampaign.paragraph3">Regardless, Mihon will continue to be maintained by me and the volunteers, and it will stay open source.</string>
     <string name="donationCampaign.contactPlatform">Discord</string>
     <string name="donationCampaign.dismiss">Dismiss</string>
+
+    <!-- Reader plugins -->
+    <string name="readerPlugins.title">Reader plugins</string>
+    <string name="readerPlugins.summary">Add-ons that add features inside the reader</string>
+    <string name="readerPlugins.empty">No reader plugins installed</string>
+    <string name="readerPlugins.status.malformed">Missing information the app needs to load it</string>
+    <string name="readerPlugins.status.incompatible">Incompatible: built for reader plugin API %1$s–%2$s, this app has %3$s</string>
+    <string name="readerPlugins.status.unsigned">Not signed, so it can\'t be trusted</string>
+    <string name="readerPlugins.status.untrusted">Untrusted</string>
+    <string name="readerPlugins.status.malfunctioning">Failed to load: %1$s</string>
+    <string name="readerPlugins.trustDialog.title">Trust this reader plugin?</string>
+    <string name="readerPlugins.trustDialog.message">Reader plugins run inside the app. A malicious plugin can read your library, stored logins and anything else the app can reach.\n\nTrusting a source extension never trusts a reader plugin, and the other way round.\n\nSigning key: %1$s</string>
 </resources>
