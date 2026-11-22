@@ -49,6 +49,7 @@ internal class HttpPageLoader(
             ReaderPage(index, page.url, page.imageUrl).also {
                 // Loading starts below, before ChapterLoader gets to set this, and chapter is a lateinit
                 it.chapter = chapter
+                it.resourceName = page.imageUrl?.ifEmpty { null }
             }
         }
             .also {
@@ -222,6 +223,7 @@ internal class HttpPageLoader(
             if (page.imageUrl.isNullOrEmpty()) {
                 page.status = Page.State.LoadPage
                 page.imageUrl = source.getImageUrl(page)
+                page.resourceName = page.imageUrl
             }
             val imageUrl = page.imageUrl!!
 

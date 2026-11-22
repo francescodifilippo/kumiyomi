@@ -1,5 +1,6 @@
 package eu.kanade.tachiyomi.util.lang
 
+import java.io.InputStream
 import java.security.MessageDigest
 
 object Hash {
@@ -19,6 +20,18 @@ object Hash {
 
     fun sha256(string: String): String {
         return sha256(string.toByteArray())
+    }
+
+    /** Reads [stream] to the end without holding all of it in memory. */
+    fun sha256(stream: InputStream): String {
+        val digest = SHA256
+        val buffer = ByteArray(DEFAULT_BUFFER_SIZE)
+        while (true) {
+            val read = stream.read(buffer)
+            if (read == -1) break
+            digest.update(buffer, 0, read)
+        }
+        return encodeHex(digest.digest())
     }
 
     fun md5(bytes: ByteArray): String {

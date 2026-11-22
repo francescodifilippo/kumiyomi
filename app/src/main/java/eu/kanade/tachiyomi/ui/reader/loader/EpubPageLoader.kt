@@ -15,6 +15,7 @@ internal class EpubPageLoader(private val reader: EpubReader) : PageLoader() {
         return reader.getImagesFromPages().mapIndexed { i, path ->
             ReaderPage(i).apply {
                 stream = { reader.getInputStream(path)!! }
+                resourceName = path
                 status = Page.State.Ready
             }
         }
