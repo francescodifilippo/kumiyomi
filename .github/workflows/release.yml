@@ -67,6 +67,7 @@ jobs:
           mv app/build/outputs/apk/release/app-armeabi-v7a-release.apk kumiyomi-armeabi-v7a-${{ needs.get_tag.outputs.tag }}.apk
           mv app/build/outputs/apk/release/app-x86-release.apk kumiyomi-x86-${{ needs.get_tag.outputs.tag }}.apk
           mv app/build/outputs/apk/release/app-x86_64-release.apk kumiyomi-x86_64-${{ needs.get_tag.outputs.tag }}.apk
+          mv reader-plugin-sample/build/outputs/apk/release/reader-plugin-sample-release.apk kumiyomi-sample-reader-plugin-${{ needs.get_tag.outputs.tag }}.apk
 
       - name: Upload APK
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -78,6 +79,7 @@ jobs:
             kumiyomi-armeabi-v7a-${{ needs.get_tag.outputs.tag }}.apk
             kumiyomi-x86-${{ needs.get_tag.outputs.tag }}.apk
             kumiyomi-x86_64-${{ needs.get_tag.outputs.tag }}.apk
+            kumiyomi-sample-reader-plugin-${{ needs.get_tag.outputs.tag }}.apk
 
   build_foss:
     if: github.repository == 'francescodifilippo/kumiyomi'
@@ -171,6 +173,7 @@ jobs:
             kumiyomi-armeabi-v7a-${{ needs.get_tag.outputs.tag }}.apk
             kumiyomi-x86-${{ needs.get_tag.outputs.tag }}.apk
             kumiyomi-x86_64-${{ needs.get_tag.outputs.tag }}.apk
+            kumiyomi-sample-reader-plugin-${{ needs.get_tag.outputs.tag }}.apk
           draft: true
           prerelease: false
           token: ${{ secrets.GITHUB_TOKEN }}
