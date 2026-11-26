@@ -16,7 +16,10 @@ object ReaderPluginManifest {
     /** The name shown to users. */
     const val METADATA_NAME = "kumiyomi.reader.plugin.name"
 
-    /** The fully qualified [ReaderPlugin] class, or a name starting with `.` relative to the package. */
+    /**
+     * The fully qualified [ReaderPlugin] class. Relative names are rejected: the build doesn't expand meta-data values,
+     * and the package name is the application ID, which can differ from the namespace holding the class.
+     */
     const val METADATA_CLASS = "kumiyomi.reader.plugin.class"
 
     /** The oldest and newest [ApiVersion] the plugin works with, both inclusive, as `1.0-1.2`. */

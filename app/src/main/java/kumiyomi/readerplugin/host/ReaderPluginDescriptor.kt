@@ -25,7 +25,9 @@ data class ReaderPluginDescriptor(
         fun of(pkg: ReaderPluginPackage): ReaderPluginDescriptor? {
             val metadata = pkg.metadata
             val id = metadata[ReaderPluginManifest.METADATA_ID]?.takeIf { it.isNotBlank() } ?: return null
-            val entryClass = metadata[ReaderPluginManifest.METADATA_CLASS]?.takeIf { it.isNotBlank() } ?: return null
+            val entryClass =
+                metadata[ReaderPluginManifest.METADATA_CLASS]?.takeIf { it.isNotBlank() && !it.startsWith(".") }
+                    ?: return null
             val apiRange = metadata[ReaderPluginManifest.METADATA_API_RANGE]?.split('-') ?: return null
             if (apiRange.size != 2) return null
             val minApi = ApiVersion.parse(apiRange[0]) ?: return null
@@ -39,7 +41,7 @@ data class ReaderPluginDescriptor(
             return ReaderPluginDescriptor(
                 id = id,
                 name = metadata[ReaderPluginManifest.METADATA_NAME]?.takeIf { it.isNotBlank() } ?: pkg.label,
-                entryClass = if (entryClass.startsWith(".")) pkg.packageName + entryClass else entryClass,
+                entryClass = entryClass,
                 minApi = minApi,
                 maxApi = maxApi,
                 capabilities = known.mapTo(mutableSetOf(), Capability::valueOf),

@@ -17,7 +17,7 @@
             android:value="Sample reader plugin" />
         <meta-data
             android:name="kumiyomi.reader.plugin.class"
-            android:value=".SampleReaderPlugin" />
+            android:value="kumiyomi.readerplugin.sample.SampleReaderPlugin" />
         <meta-data
             android:name="kumiyomi.reader.plugin.apiRange"
             android:value="1.0-1.0" />

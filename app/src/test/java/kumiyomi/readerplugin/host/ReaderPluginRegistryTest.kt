@@ -32,7 +32,7 @@ class ReaderPluginRegistryTest {
     private val validMetadata = mapOf(
         ReaderPluginManifest.METADATA_ID to "com.example.plugin",
         ReaderPluginManifest.METADATA_NAME to "Example",
-        ReaderPluginManifest.METADATA_CLASS to ".ExamplePlugin",
+        ReaderPluginManifest.METADATA_CLASS to "com.example.plugin.ExamplePlugin",
         ReaderPluginManifest.METADATA_API_RANGE to "1.0-1.0",
         ReaderPluginManifest.METADATA_CAPABILITIES to "",
     )
@@ -177,6 +177,10 @@ class ReaderPluginRegistryTest {
         val packages = FakePackages(
             pluginPackage("com.example.noclass", metadata = validMetadata - ReaderPluginManifest.METADATA_CLASS),
             pluginPackage("com.example.noid", metadata = validMetadata - ReaderPluginManifest.METADATA_ID),
+            pluginPackage(
+                "com.example.relativeclass",
+                metadata = validMetadata + (ReaderPluginManifest.METADATA_CLASS to ".ExamplePlugin"),
+            ),
             pluginPackage("com.example.badversion", metadata = validMetadata + apiRange("1", "1.0")),
             pluginPackage("com.example.reversed", metadata = validMetadata + apiRange("1.0", "0.9")),
             pluginPackage(
