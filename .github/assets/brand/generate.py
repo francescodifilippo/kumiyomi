@@ -131,7 +131,9 @@ def frame(variant):
         size = max(x1 - x0, y1 - y0)
         return (x0 + x1 - size) / 2, (y0 + y1 - size) / 2, size
     cx, cy = centre()
-    return cx - VIEW / 2, cy - VIEW / 2, VIEW
+    # Store listings mask the icon themselves, so show what a launcher shows: the middle 72 of 108 dp.
+    size = VIEW * 72 / 108 if variant == "store" else VIEW
+    return cx - size / 2, cy - size / 2, size
 
 
 def render(variant, fmt):
