@@ -113,9 +113,16 @@ LINE_ART = [(name, None, WHITE, WHITE) for name in ["tl", "tr", "bl", "br"]]
 
 
 def layers(variant):
-    return {"foreground": FULL, "logo": FULL, "store": FULL, "monochrome": LINE_ART, "notification": LINE_ART}.get(
-        variant, [],
-    )
+    return {"foreground": FULL, "logo": FULL, "store": FULL, "monochrome": LINE_ART}.get(variant, [])
+
+
+def kanji_bounds():
+    """Bounds of the scaled kanji strokes, round caps included."""
+    coords = [float(n) for n in KANJI.replace("M", " ").replace("L", " ").replace(",", " ").split()]
+    xs = [C + (x - C) * KANJI_SCALE for x in coords[0::2]]
+    ys = [C + (y - C) * KANJI_SCALE for y in coords[1::2]]
+    half = KANJI_WEIGHT * KANJI_SCALE / 2
+    return min(xs) - half, min(ys) - half, max(xs) + half, max(ys) + half
 
 
 def background(variant):
@@ -127,7 +134,8 @@ def background(variant):
 def frame(variant):
     """Viewport origin and size in drawing units."""
     if variant in ("logo", "notification"):
-        x0, y0, x1, y1 = bounds()
+        # The notification icon is the kanji alone: status bar icons are tiny and drawn as one-colour silhouettes.
+        x0, y0, x1, y1 = kanji_bounds() if variant == "notification" else bounds()
         size = max(x1 - x0, y1 - y0)
         return (x0 + x1 - size) / 2, (y0 + y1 - size) / 2, size
     cx, cy = centre()
@@ -164,6 +172,8 @@ def render_svg(variant):
             kanjis.append(part)
     if layers(variant):
         body += tiles + kanjis + [body_br]
+    if variant == "notification":
+        body.append(kanji.format(colour=WHITE))
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{num(x0)} {num(y0)} {num(size)} {num(size)}">'
             f'<defs>{"".join(defs)}</defs>{"".join(body)}</svg>\n')
 
@@ -213,6 +223,8 @@ def render_vector(variant):
             lines.append(shape(fill, line, "            ").format(path=TILES[name][0]))
             lines += kanji(name, ink, "            ")
             lines.append('        </group>')
+    if variant == "notification":
+        lines += [line for line in kanji("tl", WHITE, "        ") if "clip-path" not in line]
     lines += ['    </group>', '</vector>', '']
     return "\n".join(lines)
 

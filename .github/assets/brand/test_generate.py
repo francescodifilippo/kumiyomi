@@ -25,6 +25,11 @@ class GenerateTest(unittest.TestCase):
             colours = {p.get(f"{ANDROID}{a}") for p in root.iter("path") for a in ["fillColor", "strokeColor"]}
             self.assertEqual(colours - {None}, {"#FFFFFFFF"}, variant)
 
+    def test_notification_icon_is_the_kanji_alone_cropped_tight(self):
+        root = ET.fromstring(generate.render("notification", "vector"))
+        self.assertEqual(root.findall(".//clip-path"), [])
+        self.assertLessEqual(float(root.get(f"{ANDROID}viewportWidth")), 200)
+
     def test_colours_match_the_spec(self):
         svg = generate.render("logo", "svg")
         for colour in ["#3D5A98", "#E9A23B", "#FFFFFF", "#111111"]:
