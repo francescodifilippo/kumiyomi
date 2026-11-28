@@ -34,30 +34,37 @@ The user picked 1, expecting to tweak the logo after seeing it on a phone.
 |---|---|
 | `app/src/main/res/drawable/ic_launcher_foreground.xml` | Adaptive icon foreground: the tiles and kanji, inside the 66 dp safe zone, the tilted tile included |
 | `app/src/main/res/drawable/ic_launcher_background.xml` | White background |
-| `app/src/main/res/drawable/ic_launcher_monochrome.xml` | Themed icon (Android 13+): tiles filled, kanji and outlines cut out |
+| `app/src/main/res/drawable/ic_launcher_monochrome.xml` | Themed icon (Android 13+): line art, tile outlines and kanji strokes in one colour |
 | `app/src/debug/res/drawable/ic_launcher_{foreground,background}.xml` | Same icon on a dark `#202125` background, so debug builds stand apart |
-| `app/src/main/res/drawable/ic_mihon_splash.xml` | Splash icon: the foreground without background |
-| `app/src/main/res/drawable/ic_mihon.xml` | In-app logo shown by `LogoHeader` (More, About) |
+| `app/src/main/res/drawable/ic_kumiyomi.xml` | Colour logo, cropped to the tiles: shown by `LogoHeader` (More, About) and by the splash |
+| `app/src/main/res/drawable/ic_mihon.xml` | One-colour line-art logo: the notification small icon |
 | `.github/assets/brand/logo.svg` | Master SVG |
-| `.github/assets/logo.png`, `fastlane/metadata/android/en-US/images/icon.png` | 512×512 PNGs, rendered from the SVG with a headless Chromium passed to the script |
+| `.github/assets/logo.png` | 512×512 PNG of the colour logo, transparent background |
+| `fastlane/metadata/android/en-US/images/icon.png` | 512×512 store icon: white background, framed on the middle 72 of 108 dp as a launcher shows it |
 
 Vector drawables express each tile's share of the kanji with a `<group>` holding a `<clip-path>` for the tile, so
 the geometry maps one to one from the SVG.
 
-## My calls (check these)
+## Calls made during design and implementation
 
-- Resource names `ic_mihon` and `ic_mihon_splash` stay, which keeps upstream merges conflict-free. Only their
-  content changes.
-- `LogoHeader` switches from a tinted `Icon` to an untinted `Image`, so the logo keeps its colours.
+- `ic_mihon` is also the notification small icon (library updates, backups, extension installs), which Android
+  draws as a one-colour silhouette. So it becomes the line-art logo, and the colour logo is a new `ic_kumiyomi`.
+  `ic_mihon_splash` is a layer-list that now points at `ic_kumiyomi`; it isn't generated.
+- The themed icon is line art rather than filled tiles with the kanji cut out: vector drawable clips only intersect,
+  so subtracting strokes would mean outlining them by hand.
+- `LogoHeader` switches from a tinted `Icon` of `ic_mihon` to an untinted `Image` of `ic_kumiyomi`, so the logo keeps
+  its colours.
 - The light splash background changes from `@color/accent_blue` to white, since blue tiles on a blue background
-  would vanish. The dark one stays `#202125`.
+  would vanish. The dark one stays `#202125`. The splash theme's system bar icons follow `@bool/lightStatusBar` and
+  `@bool/lightNavigationBar`, so they stay visible on white.
+- To fit the 66 dp safe circle, tilted tile included, the puzzle spans about 58% of the visible launcher icon.
 - The feature graphic (`featureGraphic.png`) and screenshots are out of scope.
 
 ## Verification
 
 - Render the SVG and check it at 48 px in circle and squircle masks.
 - `./gradlew check`, so lint validates the vector drawables.
-- Install on a device: launcher icon, themed icon, splash, More and About.
+- Install on a device: launcher icon, themed icon, splash, More and About, notification icon.
 
 ## Left to the builder
 
