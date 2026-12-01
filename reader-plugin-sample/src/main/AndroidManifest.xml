@@ -21,5 +21,8 @@
         <meta-data
             android:name="kumiyomi.reader.plugin.apiRange"
             android:value="1.0-1.0" />
+        <meta-data
+            android:name="kumiyomi.reader.plugin.capabilities"
+            android:value="PAGE_CONTEXT,OVERLAY_REGIONS" />
     </application>
 </manifest>
