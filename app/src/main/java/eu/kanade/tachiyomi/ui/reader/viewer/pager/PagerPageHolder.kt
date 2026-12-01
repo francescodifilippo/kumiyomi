@@ -16,6 +16,7 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.supervisorScope
 import kotlinx.coroutines.withContext
+import kumiyomi.readerplugin.reader.PagerPageRegions
 import logcat.LogPriority
 import okio.Buffer
 import tachiyomi.core.common.util.system.ImageUtil
@@ -54,6 +55,11 @@ class PagerPageHolder(
      */
     private var loadJob: Job? = null
 
+    /** Whether the page shows its source image as it is, which plugin regions are mapped onto. */
+    private var showsSourceImage = false
+
+    private val regions = PagerPageRegions(this, viewer.readerPlugins, scope)
+
     init {
         pageColorFilter = viewer.pageColorFilter
         loadJob = scope.launch { loadPageAndProcessStatus() }
@@ -67,6 +73,7 @@ class PagerPageHolder(
         super.onDetachedFromWindow()
         loadJob?.cancel()
         loadJob = null
+        regions.dispose()
     }
 
     private fun initProgressIndicator() {
@@ -157,6 +164,7 @@ class PagerPageHolder(
                 }
                 Triple(source, isAnimated, background)
             }
+            showsSourceImage = source === buffer && !isAnimated && !viewer.paged.page.cropBorders
             withContext(Dispatchers.Main) {
                 setImage(
                     source,
@@ -193,7 +201,13 @@ class PagerPageHolder(
     override fun onImageLoaded() {
         super.onImageLoaded()
         progressIndicator?.hide()
+        if (showsSourceImage) regions.sourceImageShown(page)
     }
+
+    /** Lets a region take a tap at ([x], [y]) in this view. Returns false when the tap is left to the reader. */
+    fun onTap(x: Float, y: Float): Boolean = regions.onTap(x, y)
+
+    fun closeContextPanel() = regions.closeContextPanel()
 
     /**
      * Called when an image fails to decode.

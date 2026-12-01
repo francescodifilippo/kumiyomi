@@ -3,6 +3,7 @@ package kumiyomi.readerplugin.host
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.SingleIn
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -72,6 +73,14 @@ class ReaderPluginRegistry(
         if (previous.any { it != entry }) preferences.enabledPlugins.getAndSet { it - packageName }
         preferences.trustedPlugins.getAndSet { it - previous.toSet() + entry }
         refresh()
+    }
+
+    private val pluginLane = Dispatchers.IO.limitedParallelism(1)
+
+    /** Starts a session with the plugins enabled after a rescan, since the user installs plugins outside the app. */
+    fun openSession() = ReaderPluginSession(pluginLane) {
+        refresh()
+        plugins.value.mapNotNull { (it.status as? ReaderPluginStatus.Enabled)?.plugin }
     }
 
     fun setEnabled(packageName: String, enabled: Boolean) {

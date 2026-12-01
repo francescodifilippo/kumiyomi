@@ -43,6 +43,7 @@ import eu.kanade.tachiyomi.data.coil.webtoonStrips
 import eu.kanade.tachiyomi.ui.reader.viewer.webtoon.WebtoonStripImageView
 import eu.kanade.tachiyomi.util.system.animatorDurationScale
 import eu.kanade.tachiyomi.util.view.isVisibleOnScreen
+import kumiyomi.readerplugin.host.PageTransform
 import okio.BufferedSource
 
 /**
@@ -206,6 +207,17 @@ open class ReaderPageImageView @JvmOverloads constructor(
             }
             it.isVisible = false
         }
+    }
+
+    /** The still image's size in pixels, or null until it's shown. */
+    fun imageSize(): Pair<Int, Int>? =
+        (pageView as? SubsamplingScaleImageView)?.takeIf { it.isReady }?.let { it.sWidth to it.sHeight }
+
+    /** How the still image's pixels map to this view in a pager, or null until it's shown. */
+    fun pagerTransform(): PageTransform? {
+        val view = (pageView as? SubsamplingScaleImageView)?.takeIf { it.isReady } ?: return null
+        val center = view.center ?: return null
+        return PageTransform.pager(view.scale, center.x, center.y, view.width, view.height)
     }
 
     /**

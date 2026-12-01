@@ -45,6 +45,8 @@ abstract class PagerViewer(val activity: ReaderActivity) : Viewer {
     val graph by lazy { activity.appGraph }
     val downloadManager by lazy { graph.downloadManager }
 
+    val readerPlugins = graph.readerPluginRegistry.openSession()
+
     private val scope = MainScope()
 
     /**
@@ -98,6 +100,7 @@ abstract class PagerViewer(val activity: ReaderActivity) : Viewer {
             if (!activity.isScrollingThroughPages) {
                 activity.hideMenu()
             }
+            pager.children.filterIsInstance<PagerPageHolder>().forEach { it.closeContextPanel() }
             tracker.onPageChange(position)
         }
 
@@ -115,7 +118,11 @@ abstract class PagerViewer(val activity: ReaderActivity) : Viewer {
         pager.id = R.id.reader_pager
         pager.adapter = adapter
         pager.addOnPageChangeListener(pagerListener)
-        pager.tapListener = { event ->
+        pager.tapListener = f@{ event ->
+            val holder = (tracker.currentPage as? ReaderPage)?.let(::getPageHolder)
+            val holderX = event.x + pager.scrollX - (holder?.left ?: 0)
+            val holderY = event.y + pager.scrollY - (holder?.top ?: 0)
+            if (holder != null && holder.onTap(holderX, holderY)) return@f
             val viewPosition = IntArray(2)
             pager.getLocationOnScreen(viewPosition)
             val viewPositionRelativeToWindow = IntArray(2)
@@ -160,6 +167,7 @@ abstract class PagerViewer(val activity: ReaderActivity) : Viewer {
     override fun destroy() {
         super.destroy()
         scope.cancel()
+        readerPlugins.close()
     }
 
     /**
